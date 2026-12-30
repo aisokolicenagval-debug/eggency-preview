@@ -1,0 +1,19 @@
+@import url("header-layout.css");
+
+/* Shared menu artwork approved on Brief: short top line, two full lines. */
+.site-header .menu-toggle { transform: none; }
+.site-header .menu-toggle::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  width: 27px;
+  height: 17px;
+  background: url("assets/icons/menu.svg") center / 100% 100% no-repeat;
+  transform: translateY(-50%);
+}
+.site-header .menu-toggle:not([aria-expanded="true"]) span { opacity: 0; }
+.site-header .menu-toggle[aria-expanded="true"]::before { display: none; }
+@media (min-width: 1600px) {
+  .site-header .menu-toggle::before { width: 36px; height: 18.56px; }
+}

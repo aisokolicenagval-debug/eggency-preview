@@ -1,0 +1,139 @@
+/* Each column flows independently, including long objectives and results. */
+.portfolio .brand-row::before{content:none}
+.mobile-title{display:none}
+.portfolio .brand-row{gap:15px;align-items:center}
+.portfolio .magusm-logo{max-height:92px;max-width:55%;object-fit:contain;object-position:left center}
+.portfolio .category-list{flex-wrap:wrap}
+.portfolio .project-facts div{padding:5px 0;overflow-wrap:anywhere}
+.portfolio .case-description{text-transform:none;min-height:auto;line-height:1.45}
+.portfolio .gallery-slide img{user-select:none;pointer-events:none}
+.portfolio .gallery--wide .gallery-viewport{aspect-ratio:1.55}
+.portfolio .gallery--portrait .gallery-viewport{aspect-ratio:.77}
+.portfolio .gallery:focus-visible{outline:1px solid var(--orange);outline-offset:5px}
+.portfolio .project-work{display:block}
+.portfolio .work-grid{display:grid;grid-template-columns:minmax(0, .39fr) minmax(0,.61fr);grid-template-rows:auto 1fr;gap:32px min(7vw,135px);align-items:start}
+.portfolio .section-intro{grid-area:1/1;margin:0}
+.portfolio .gallery--portrait{grid-area:2/1;margin:0;width:100%}
+.portfolio .work-copy{grid-area:1/2/3/3;min-width:0}
+.portfolio .services-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px min(5vw,100px)}
+.services-column:only-child{grid-column:1/-1}
+.portfolio .service-card h3{height:auto;min-height:1.6em;padding-block:4px;line-height:1.2}
+.portfolio .service-card li,.portfolio .project-outcome :is(li,p){line-height:1.4;overflow-wrap:anywhere}
+.portfolio .section-intro strong,.portfolio .project-outcome h3{display:block;color:var(--orange)}
+.portfolio .project-outcome{display:block;margin:32px 0 0;padding:0;border:0}
+.portfolio .project-outcome>div+div{margin-top:24px}
+.portfolio .case-bar h1.long{font-size:clamp(15px,1.12vw,21px)}
+@media(min-width:1001px){
+ .portfolio .hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.54fr);gap:clamp(26px,2.2vw,42px)}
+ .portfolio .case-description{margin-bottom:clamp(25px,4.2vw,86px)}
+ .portfolio .project-facts div{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+ .portfolio .case-bar,.portfolio .case-bar::before{max-width:40vw}
+ .portfolio .section-intro h2{font-size:clamp(26px,2.55vw,50px);line-height:1.12}
+}
+@media(min-width:701px) and (max-width:1199px){
+ .portfolio .case-bar{margin-bottom:32px}
+ .portfolio .case-summary{padding-top:0}
+ .portfolio .work-grid{gap:25px 32px}
+ .portfolio .services-list{column-gap:22px}
+ .portfolio .project-facts div{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media(min-width:701px) and (max-width:1000px){
+ .portfolio .hero-grid{display:flex;flex-direction:column;gap:22px}
+ .portfolio .case-summary,.portfolio .gallery--wide{width:100%}
+ .portfolio .gallery--wide{order:-1}
+ .portfolio .case-description{margin-bottom:20px;max-width:none}
+ .portfolio .services-list{grid-template-columns:minmax(0,1fr)}
+ .portfolio .section-intro h2{font-size:23px}
+ .portfolio .case-bar h1{font-size:22px}
+}
+@media(max-width:700px){
+ .portfolio .work-grid,.portfolio .work-copy{display:contents}
+ .portfolio .project-work{display:flex;flex-direction:column;gap:30px}
+ .portfolio .section-intro,.portfolio .services-list,.portfolio .gallery--portrait,.portfolio .project-outcome{order:0}
+ .portfolio .gallery--portrait{width:calc(100% - 20px);margin-inline:10px}
+ .portfolio .services-list{grid-template-columns:minmax(0,1fr);gap:0}
+ .portfolio .service-card h3{min-height:54px}
+ .portfolio .project-outcome{margin-top:0}
+ .mobile-title{display:block;font:500 clamp(20px,6.7vw,29px)/1.04 Onest,sans-serif;letter-spacing:-.05em;overflow-wrap:anywhere}
+ .portfolio .case-description{max-width:none}
+ .portfolio .project-facts div{display:block}
+}
+@media(prefers-reduced-motion:reduce){.portfolio .gallery-track{transition:none}}
+@media(min-width:1001px) and (max-width:1199px){
+ .portfolio .case-bar{max-width:none}
+}
+@media(min-width:1600px) and (max-width:1919px){
+ .portfolio .footer-nav{width:calc(100% - 888px);grid-template-columns:repeat(2,minmax(0,1fr))}
+ .portfolio .footer-contacts{left:calc(100% - 562px)}
+ .portfolio .footer-resources{left:calc(100% - 302px)}
+}
+@media(max-width:700px){
+ .portfolio[data-page="case-champion.html"] .magusm-logo{display:block;width:195px;max-width:72%}
+ .portfolio[data-page="case-champion.html"] .mobile-title{display:none}
+}
+/* Centre the controls on the image, leaving most of each button in the gutter. */
+.portfolio .gallery{
+ --rail:46px;--control:clamp(48px,3.8vw,60px);--edge:clamp(16px,1.4vw,25px);
+}
+.portfolio .gallery-viewport{position:static}
+.portfolio .gallery-track{transition:none;touch-action:pan-y pinch-zoom;user-select:none;cursor:grab}
+.portfolio .gallery-track.is-dragging,.portfolio .gallery-track.is-dragging *{cursor:grabbing}
+.portfolio .gallery .gallery-arrow{
+ top:calc((100% - var(--rail)) / 2);transform:translateY(-50%);
+ display:grid;place-items:center;width:var(--control);height:var(--control);font-size:0;
+ padding:0;border-radius:0;border:1px solid #ffffff45;background:rgba(38,38,38,.51);
+ backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);
+ transition:background-color .16s,border-color .16s;
+ touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+}
+.portfolio .gallery-arrow--prev{left:calc(-1 * var(--edge))}
+.portfolio .gallery-arrow--next{right:calc(-1 * var(--edge))}
+.portfolio .gallery .gallery-arrow::before{
+ content:"";width:34px;height:34px;
+ background:url("assets/case-magusm/slider-chevron-desktop.svg") center/contain no-repeat;
+}
+.portfolio .gallery-arrow--prev::before{transform:rotate(180deg)}
+@media(hover:hover){
+ .portfolio .gallery .gallery-arrow:hover{background-color:#ed860ce6;border-color:var(--orange)}
+}
+.portfolio .gallery .gallery-arrow:is(:active,:focus-visible){background-color:var(--orange);border-color:var(--orange)}
+.portfolio .gallery button:focus-visible{outline:2px solid white;outline-offset:2px}
+.portfolio .gallery .gallery-dots{gap:0;height:var(--rail)}
+.portfolio .gallery .gallery-dots button{
+ display:grid;place-items:center;flex:0 1 24px;height:36px;width:24px;
+ border-radius:0;background:transparent;touch-action:manipulation;
+}
+.portfolio .gallery .gallery-dots button::before{
+ content:"";width:6px;height:6px;background:#888;border-radius:6px;transition:background .16s,width .16s;
+}
+.portfolio .gallery .gallery-dots button.active::before{width:15px;background:var(--orange)}
+@media(hover:hover){.portfolio .gallery-dots button:not(.active):hover::before{background:white}}
+.portfolio .gallery :is(.gallery-corner--bl,.gallery-corner--br){bottom:calc(var(--rail) - 8px)}
+@media(max-width:1000px){
+ .portfolio .gallery{--control:44px;--edge:16px}
+ .portfolio .gallery .gallery-arrow::before{width:29px;height:29px}
+}
+@media(max-width:700px){
+ .portfolio .gallery{--edge:20px;--rail:40px}
+ .portfolio .gallery :is(.gallery-corner--bl,.gallery-corner--br){bottom:calc(var(--rail) - 10px)}
+}
+@media(prefers-reduced-motion:reduce){
+ .portfolio .gallery .gallery-arrow,.portfolio .gallery .gallery-dots button::before{transition:none}
+}
+/* The Cyber Tim campaign has native landscape and story formats. */
+.portfolio[data-page="case-vesely-tim.html"] .gallery--wide .gallery-viewport{aspect-ratio:16/9}
+.portfolio[data-page="case-vesely-tim.html"] .gallery--portrait .gallery-viewport{aspect-ratio:9/16}
+.portfolio .gallery-slide{position:relative}
+.portfolio .gallery-slide video{display:block;width:100%;height:100%;object-fit:contain;background:#060606;pointer-events:none}
+.portfolio .clip-toggle{display:block;position:absolute;inset:0;width:100%;height:100%;background:transparent;cursor:pointer;border:none}
+.portfolio .clip-toggle::after{
+ content:"";position:absolute;inset:auto 12px 12px auto;width:40px;height:40px;border-radius:50%;
+ background:#111b center/20px 20px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='white' d='M5 2L18 10L5 18Z'/%3E%3C/svg%3E")
+}
+.portfolio .playing .clip-toggle::after{
+ opacity:0;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='white' d='M4 3H8V17H4ZM12 3H16V17H12Z'/%3E%3C/svg%3E")
+}
+.portfolio .clip-toggle:focus-visible{outline:2px solid var(--orange);outline-offset:-3px}
+.portfolio .playing .clip-toggle:focus-visible::after{opacity:1}
+@media(hover:hover){.portfolio .playing .clip-toggle:hover::after{opacity:1}}

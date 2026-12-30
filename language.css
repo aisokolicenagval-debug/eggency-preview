@@ -1,0 +1,97 @@
+.site-header .language {
+  display:flex; align-items:center; gap:4px; height:17px; margin:0 24px 0 auto;
+  font:600 12px/1 Onest,Arial,sans-serif; letter-spacing:.03em; color:white;
+}
+.site-header .language i { font-style:normal; color:#777 }
+.site-header .language a, .site-header .language span {
+  display:flex; align-items:center; justify-content:center;
+  text-decoration:none; width:30px; height:40px; color:#fff;
+}
+.site-header .language a { color:#b6b6b6 }
+.site-header .language a:is(:hover,:focus-visible) {color:#ff641e}
+.catalog-toolbar {display:flex; align-items:flex-start; justify-content:space-between}
+.catalog-toolbar .deck-open {
+  display:flex; align-items:center; gap:18px; padding:0 14px; cursor:pointer;
+  background:#080808; border:1px solid #686868; border-radius:0; color:white;
+  font:600 13px/1 Onest,Arial,sans-serif; height:40px;
+}
+.deck-open svg {color:#ff641e}
+.catalog-toolbar .deck-open:is(:hover,:focus-visible) {border-color:#ff641e}
+dialog#decks {
+  position:fixed; inset:0; margin:auto; padding:28px; width:min(390px,calc(100% - 32px));
+  box-sizing:border-box; background:#0b0b0b; border:1px solid #494949;
+  color:#fff; font:500 16px/1.3 Onest,Arial,sans-serif;
+}
+#decks::backdrop {background:#000b}
+#decks h2 {margin:0 28px 24px 0; font:600 20px/1.2 Onest,Arial,sans-serif}
+#decks button {position:absolute; top:14px; right:12px; width:44px; height:44px; border:0; background:none; color:#fff; font:300 28px/1 Arial; cursor:pointer}
+#decks a {display:flex; justify-content:space-between; align-items:center; padding:18px 0; border-top:1px solid #474747; text-decoration:none; color:white}
+#decks a:last-child {padding-bottom:0}
+#decks small,#decks :is(a,button):hover {color:#ff641e}
+#statusMessage.status-message {position:static; transform:none; margin:18px 0; text-align:center; font:500 15px/1.5 Onest,Arial,sans-serif; white-space:normal; width:auto}
+#statusMessage:empty {display:none}
+#statusMessage a {display:inline-block; padding:10px; color:white; text-decoration:underline}
+@media(min-width:1600px){
+  .site-header .language {height:21px; font-size:15px; margin-right:32px}
+  .catalog-toolbar .deck-open {height:50px; font-size:16px; padding:0 20px}
+}
+@media(max-width:700px){
+  .site-header .language {margin-right:16px; gap:1px}
+  .catalog-toolbar {flex-wrap:wrap}
+  .catalog-toolbar .deck-open {margin:0 0 24px auto; font-size:12px}
+}
+@media(max-width:1100px){
+  html[lang=en] #project-plan > .node-3118-1984::after {content:" OR SEND US A MESSAGE"}
+}
+@media(max-width:510px){.catalog-toolbar .catalog-head{margin-bottom:14px}}
+@media(min-width:1101px) and (max-width:1439px){
+  body[data-page="about.html"] {min-width:0}
+  .about-desktop-frame .about-page {zoom:var(--about-tablet-scale,1)}
+  @supports (zoom:calc(100cqw / 1440px)){
+    .about-desktop-frame .about-page {zoom:calc(100cqw / 1440px)}
+  }
+}
+@media(min-width:701px){.catalog-view .filters{margin-bottom:clamp(24px,2.4vw,48px)}}
+@media(min-width:641px){
+  .screen--consultation #statusMessage {grid-column:2; grid-row:5; align-self:center}
+}
+.preview-dialog .document-email {display:inline-block; margin-top:14px; color:#ff801c; text-decoration:underline}
+
+/* English words need their own line breaks inside the original hero artwork. */
+html[lang=en] :is(.services-hero__lead,.services-hero__brief,.contacts-copy,.error-copy,
+  .mobile-hero-description,#intro .node-3118-1294,#intro .node-3118-1323) {text-wrap:balance}
+html[lang=en] .error-copy a {white-space:nowrap}
+@media(min-width:1101px){
+  html[lang=en] .about-contents-link {display:flex; align-items:center; gap:7.5px}
+  html[lang=en] .about-contents-link > .figma-text {position:static; width:auto; white-space:nowrap; flex:none}
+  html[lang=en] .about-contents-link > img {position:static; width:0; flex:1; height:1px}
+  html[lang=en] #intro .node-3118-1294 {width:302px;left:calc(50% - 151px)}
+  html[lang=en] .about-analysis-card .node-3118-1355 {width:450px}
+  html[lang=en] .about-analysis-card .node-3118-1356 {display:flex;align-items:center;gap:14px;width:auto}
+  html[lang=en] .about-analysis-card .node-3118-1356 > * {position:static;width:auto;white-space:nowrap}
+  html[lang=en] .about-analysis-card .node-3118-1356 > img {width:19px}
+  html[lang=en] .about-page footer a.figma-text {width:max-content;white-space:nowrap;text-align:left}
+}
+@media(min-width:1600px) and (max-width:1919px){
+  body .site-footer .footer-nav {width:calc(100% - 888px);grid-template-columns:repeat(2,minmax(0,1fr))}
+  body .site-footer .footer-contacts {left:calc(100% - 562px)}
+  body .site-footer .footer-resources {left:calc(100% - 302px)}
+}
+@media(min-width:1101px) and (min-height:601px){
+  .services-page main {
+    width:var(--service-canvas,1440px);
+    margin-inline:auto;
+    zoom:var(--agency-service-scale,1);
+  }
+  .services-page :is(.services-hero,.services-list) {
+    height:max(var(--service-height,810px),calc(100svh / var(--agency-service-scale,1)));
+  }
+  .services-hero {--offset:max(0px,calc((100svh / var(--agency-service-scale,1) - var(--service-height,810px)) / 2))}
+  .services-hero :is(.services-hero__orb,.services-hero__content,.scroll-cue){margin-top:var(--offset)}
+  .services-page .services-hero .scroll-cue {left:50%}
+  .services-page .service-slide__media {height:100%}
+}
+@media(prefers-reduced-motion:reduce){
+  .consult .consult-orb,.services-hero .services-hero__orb {display:block;content:url("assets/404/orb-desktop.png")}
+  .consult-actions :is(a,button){transition:none}
+}

@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="ru">
+<head><meta name="robots" content="noindex,nofollow,noarchive">
+<link rel="stylesheet" href="menu-icon.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>Бриф — EGGENCY</title>
+  <link rel="stylesheet" href="brief.css?v=20261006">
+<link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg">
+<link rel="stylesheet" href="agency.css?v=20261024">
+<script src="agency.js?v=20261024" defer></script>
+<link rel="stylesheet" href="language.css"><link rel="stylesheet" href="responsive.css"><script defer src="language.js"></script><link rel="alternate" hreflang="ru" href="brief.html"><link rel="alternate" hreflang="en" href="en/brief.html"><meta name="description" content="Расскажите о проекте и выберите нужные услуги в брифе EGGENCY."></head>
+<body data-page="brief.html">
+<header class="site-header brandbar" aria-label="EGGENCY — на главную">
+        <a class="brandbar__wordmark" href="index.html" aria-label="EGGENCY — на главную"><img src="assets/icons/logo.svg" alt="EGGENCY"></a>
+          <div class="language" role="group" aria-label="Язык"><span lang="ru" aria-label="Русский" aria-current="true">RU</span><i aria-hidden="true">/</i><a lang="en" aria-label="English" href="en/brief.html" hreflang="en">EN</a></div><button class="menu-toggle brandbar__mark" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="site-menu"><span></span><span></span><span></span></button>
+        </header>
+<nav class="agency-menu" id="site-menu" aria-label="Основное меню" inert><a href="about.html"><span class="agency-menu-index"><i aria-hidden="true"></i>001</span><span>О нас</span></a>
+<a href="services.html"><span class="agency-menu-index"><i aria-hidden="true"></i>002</span><span>Услуги</span></a>
+<a href="cases.html"><span class="agency-menu-index"><i aria-hidden="true"></i>003</span><span>Наши кейсы</span></a>
+<a href="contacts.html"><span class="agency-menu-index"><i aria-hidden="true"></i>004</span><span>Контакты</span></a>
+<a href="contacts.html#contact-actions"><span class="agency-menu-index"><i aria-hidden="true"></i>005</span><span>Оставить запрос</span></a>
+<a href="brief.html" aria-current="page"><span class="agency-menu-index"><i aria-hidden="true"></i>006</span><span>Пройти бриф квиз</span></a>
+<a href="consultation.html"><span class="agency-menu-index"><i aria-hidden="true"></i>007</span><span>Консультация</span></a></nav>
+  <div class="viewport" aria-live="polite">
+    <div class="scale-frame" id="scaleFrame">
+      <main class="brief-stage" id="briefStage">
+        
+
+        <section class="brief-intro" id="briefIntro" aria-labelledby="brief-intro-title">
+          <img class="brief-intro__orb" src="assets/brief/intro/orb.gif" alt="" aria-hidden="true">
+          <div class="brief-intro__content">
+            <h1 id="brief-intro-title" tabindex="-1">[ БРИФ КВИЗ ]</h1>
+            <p class="brief-intro__eyebrow">Связаться с нами</p>
+            <p class="brief-intro__copy">Расскажите нам о вашем проекте,<br>его задачах и приоритетах.<br>Краткий бриф поможет нам понять,<br>чем EGGENCY может быть полезна<br>и с чего лучше начать работу.</p>
+            <button class="brief-intro__button" type="button" data-start-brief>
+              <img src="assets/brief/intro/dots-left.svg" alt=""><span>Пройти бриф-квиз</span><img src="assets/brief/intro/dots-right.svg" alt="">
+            </button>
+          </div>
+          <button class="brief-intro__arrow" type="button" data-start-brief aria-label="Начать бриф-квиз"><img src="assets/brief/intro/arrow-down.svg" alt=""></button>
+        </section>
+
+        <form class="brief-form" id="briefForm" novalidate hidden>
+          <section class="screen screen--contacts is-active" data-screen="0" aria-labelledby="contacts-title">
+            <div class="screen__panel">
+              <h1 class="screen__title" id="contacts-title">КОНТАКТЫ</h1>
+              <p class="screen__subtitle">* Поля обязательные для заполнения</p>
+
+              <div class="field-list field-list--contacts">
+                <label class="field">
+                  <span class="field__label">Имя и должность в проекте *</span>
+                  <span class="field__hint">Укажите, если контактных лиц несколько</span>
+                  <input class="text-input" name="contact_name" type="text" placeholder="Укажите вашу должность" autocomplete="name" required>
+                  <span class="validation-message">Заполните обязательное поле</span>
+                </label>
+
+                <label class="field">
+                  <span class="field__label">Название компании / проекта *</span>
+                  <input class="text-input" name="company" type="text" placeholder="Ваш ответ" required>
+                  <span class="validation-message">Заполните обязательное поле</span>
+                </label>
+
+                <label class="field">
+                  <span class="field__label">Электронная почта *</span>
+                  <input class="text-input" name="email" type="email" placeholder="name@example.com" autocomplete="email" required>
+                  <span class="validation-message">Укажите корректную электронную почту</span>
+                </label>
+
+                <label class="field">
+                  <span class="field__label">контакт в мессенджере — telegram / whatsapp *</span>
+                  <input class="text-input" name="messenger" type="text" placeholder="@ваше_имя" required>
+                  <span class="validation-message">Заполните обязательное поле</span>
+                </label>
+
+                <label class="field">
+                  <span class="field__label">Номер телефона</span>
+                  <input class="text-input" name="phone" type="tel" placeholder="Ваш номер телефона" autocomplete="tel">
+                </label>
+              </div>
+
+              <nav class="screen-nav" aria-label="Навигация по брифу">
+                <button class="nav-button nav-button--back" type="button" data-back>
+                  <img class="nav-button__arrow nav-button__arrow--back" src="assets/brief/vector-1304-3687-3438.svg" alt=""><span>Назад</span><img class="nav-button__dots" src="assets/brief/vector-3687-3440.svg" alt="">
+                </button>
+                <button class="nav-button nav-button--next" type="button" data-next>
+                  <img class="nav-button__dots" src="assets/brief/vector-3687-3442.svg" alt="">
+                  <span>Далее</span>
+                  <img class="nav-button__arrow" src="assets/brief/vector-1304-3687-3444.svg" alt="">
+                </button>
+              </nav>
+            </div>
+          </section>
+
+          <section class="screen screen--project" data-screen="1" aria-labelledby="project-title" hidden>
+            <div class="screen__panel">
+              <h2 class="screen__title" id="project-title">ИНФОРМАЦИЯ о ПРОЕКТЕ</h2>
+              <p class="screen__subtitle">Пожалуйста расскажите о вашем проекте:</p>
+
+              <label class="field field--web">
+                <span class="field__label">Web-ресурсы проекта / бренда *</span>
+                <span class="field__hint">Cайт, соц.сети, другие web-ресурсы</span>
+                <input class="text-input" name="web_resources" type="text" placeholder="Ваш ответ" required>
+                <span class="validation-message">Заполните обязательное поле</span>
+              </label>
+
+              <fieldset class="question-group" data-required-group>
+                <legend class="field__label">Сфера деятельности компании *</legend>
+                <div class="options-grid options-grid--five">
+                  <label class="choice"><input type="radio" name="industry" value="Entertainment"><span>Entertainment</span></label>
+                  <label class="choice"><input type="radio" name="industry" value="Общепит"><span>Общепит</span></label>
+                  <label class="choice"><input type="radio" name="industry" value="Fashion-индустрия"><span>Fashion - индустрия</span></label>
+                  <label class="choice"><input type="radio" name="industry" value="E-commerce"><span>E-commerce</span></label>
+                  <label class="choice"><input type="radio" name="industry" value="Software"><span>Software</span></label>
+                  <label class="choice"><input type="radio" name="industry" value="Продажа услуг"><span>Продажа услуг</span></label>
+                  <label class="choice"><input type="radio" name="industry" value="Информационные сервисы"><span>Информационные сервисы</span></label>
+                  <label class="choice"><input type="radio" name="industry" value="Производство"><span>Производство</span></label>
+                  <label class="choice"><input type="radio" name="industry" value="Jewellery"><span>Jewellery</span></label>
+                  <label class="choice"><input type="radio" name="industry" value="other" data-other-toggle="industry_other"><span>Другое</span></label>
+                </div>
+                <input class="text-input other-input" id="industry_other" name="industry_other" type="text" placeholder="Ваш ответ" hidden>
+                <span class="validation-message">Выберите один из вариантов</span>
+              </fieldset>
+
+              <fieldset class="question-group" data-required-group>
+                <legend class="field__label">Статус вашего проекта *</legend>
+                <div class="options-grid options-grid--two options-grid--status">
+                  <label class="choice"><input type="radio" name="project_status" value="Проект на начальной стадии упаковки и работы"><span>Проект на начальной стадии упаковки и работы</span></label>
+                  <label class="choice"><input type="radio" name="project_status" value="Проект в стадии упаковки идеи для поиска или получения инвестиций"><span>Проект в стадии упаковки идеи для поиска или получения инвестиций</span></label>
+                  <label class="choice"><input type="radio" name="project_status" value="Проект прошел этап MVP и готовится к следующему раунду финансирования"><span>Проект прошел этап MVP и готовится к следующему раунду финансирования</span></label>
+                  <label class="choice"><input type="radio" name="project_status" value="Действующий проект, в процессе работы над ошибками"><span>Действующий проект, в процессе работы над ошибками</span></label>
+                  <label class="choice"><input type="radio" name="project_status" value="Успешный действующий проект на этапе масштабирования"><span>Успешный действующий проект на этапе масштабирования</span></label>
+                  <label class="choice"><input type="radio" name="project_status" value="other" data-other-toggle="status_other"><span>Другое</span></label>
+                </div>
+                <input class="text-input other-input" id="status_other" name="status_other" type="text" placeholder="Ваш ответ" hidden>
+                <span class="validation-message">Выберите один из вариантов</span>
+              </fieldset>
+
+              <label class="field field--comment">
+                <span class="field__label">Что еще мы должны знать?</span>
+                <textarea class="text-input text-input--textarea" name="project_notes" placeholder="Здесь вы можете написать любые ваши дополнительные уточнения"></textarea>
+              </label>
+
+              <nav class="screen-nav" aria-label="Навигация по брифу">
+                <button class="nav-button nav-button--back" type="button" data-back>
+                  <img class="nav-button__arrow nav-button__arrow--back" src="assets/brief/vector-1304-3687-3438.svg" alt="">
+                  <span>Назад</span>
+                  <img class="nav-button__dots" src="assets/brief/vector-3687-3440.svg" alt="">
+                </button>
+                <button class="nav-button nav-button--next" type="button" data-next>
+                  <img class="nav-button__dots" src="assets/brief/vector-3687-3442.svg" alt="">
+                  <span>Далее</span>
+                  <img class="nav-button__arrow" src="assets/brief/vector-1304-3687-3444.svg" alt="">
+                </button>
+              </nav>
+            </div>
+          </section>
+
+          <section class="screen screen--brand" data-screen="2" aria-labelledby="documents-title" hidden>
+            <div class="screen__panel">
+              <h2 class="screen__title" id="documents-title">ДОКУМЕНТЫ ПРОЕКТА</h2>
+              <p class="screen__subtitle screen__subtitle--narrow">Документы с информацией по проекту / бренду. Укажите что из перечисленного имеется у Вас:</p>
+
+              <fieldset class="question-group question-group--brand" data-required-group>
+                <legend class="field__label">Бренд-платформа *</legend>
+                <p class="field__hint field__hint--block">Что, как Вам кажется, у вас проработано и имеется в письменном виде<br>(один или несколько вариантов)</p>
+                <div class="options-grid options-grid--two options-grid--documents">
+                  <label class="choice"><input type="checkbox" name="brand_platform" value="Бизнес-модель"><span>Бизнес-модель: описание концепции и сути бизнеса, раскрывающее его ценность и уникальность</span></label>
+                  <label class="choice"><input type="checkbox" name="brand_platform" value="Конкурентный анализ"><span>Конкурентный анализ: исследование ключевых игроков рынка с анализом их дизайна, ассортимента, целевой аудитории и ценовой политики</span></label>
+                  <label class="choice"><input type="checkbox" name="brand_platform" value="Нейминг"><span>Нейминг: уникальное название, слоган для бренда или продукта, подчеркивающего его индивидуальность</span></label>
+                  <label class="choice"><input type="checkbox" name="brand_platform" value="УТП"><span>Уникальное торговое предложение (УТП): уникальные качества продукта / услуги для стратегий позиционирования по сравнению с конкурентами</span></label>
+                  <label class="choice"><input type="checkbox" name="brand_platform" value="Целевая аудитория"><span>Целевая аудитория (ЦА): сегментация для точного нацеливания маркетинговых и продуктовых решений</span></label>
+                  <label class="choice"><input type="checkbox" name="brand_platform" value="Миссия, BIG IDEA, ДНК бренда"><span>Миссия, BIG IDEA, ДНК бренда: формулирование ключевых смыслов бренда для создания устойчивой и запоминающейся идентичности</span></label>
+                  <label class="choice"><input type="checkbox" name="brand_platform" value="Товарная матрица"><span>Товарная матрица: перечень категорий и товаров, служащих основой для финансовой модели и постановки задач дизайнеру</span></label>
+                  <label class="choice"><input type="checkbox" name="brand_platform" value="Мудборд по товарной матрице"><span>Мудборд по товарной матрице: визуальная концепция бренда на основе референсов и предпочтений</span></label>
+                  <label class="choice"><input type="checkbox" name="brand_platform" value="other" data-other-toggle="brand_other"><span>Другое</span></label>
+                </div>
+                <input class="text-input other-input" id="brand_other" name="brand_other" type="text" placeholder="Ваш ответ" hidden>
+                <span class="validation-message">Выберите минимум один вариант</span>
+              </fieldset>
+
+              <nav class="screen-nav" aria-label="Навигация по брифу">
+                <button class="nav-button nav-button--back" type="button" data-back>
+                  <img class="nav-button__arrow nav-button__arrow--back" src="assets/brief/vector-1304-3687-3438.svg" alt=""><span>Назад</span><img class="nav-button__dots" src="assets/brief/vector-3687-3440.svg" alt="">
+                </button>
+                <button class="nav-button nav-button--next" type="button" data-next>
+                  <img class="nav-button__dots" src="assets/brief/vector-3687-3442.svg" alt=""><span>Далее</span><img class="nav-button__arrow" src="assets/brief/vector-1304-3687-3444.svg" alt="">
+                </button>
+              </nav>
+            </div>
+          </section>
+
+          <section class="screen screen--documents" data-screen="3" aria-label="Документы проекта, продолжение" hidden>
+            <div class="screen__panel">
+              <div class="yes-no-list">
+                <fieldset class="question-group question-group--yes-no" data-required-group>
+                  <legend class="field__label">Финансовая модель *</legend>
+                  <div class="inline-options">
+                    <label class="choice"><input type="radio" name="financial_model" value="Да"><span>Да</span></label>
+                    <label class="choice"><input type="radio" name="financial_model" value="Нет"><span>Нет</span></label>
+                    <label class="choice"><input type="radio" name="financial_model" value="other" data-other-toggle="financial_other"><span>Другое</span></label>
+                    <input class="text-input other-input other-input--inline" id="financial_other" name="financial_other" type="text" placeholder="Ваш ответ" hidden>
+                  </div>
+                  <span class="validation-message">Выберите один из вариантов</span>
+                </fieldset>
+
+                <fieldset class="question-group question-group--yes-no" data-required-group>
+                  <legend class="field__label">Проектный план развития *</legend>
+                  <div class="inline-options">
+                    <label class="choice"><input type="radio" name="development_plan" value="Да"><span>Да</span></label>
+                    <label class="choice"><input type="radio" name="development_plan" value="Нет"><span>Нет</span></label>
+                    <label class="choice"><input type="radio" name="development_plan" value="other" data-other-toggle="plan_other"><span>Другое</span></label>
+                    <input class="text-input other-input other-input--inline" id="plan_other" name="plan_other" type="text" placeholder="Ваш ответ" hidden>
+                  </div>
+                  <span class="validation-message">Выберите один из вариантов</span>
+                </fieldset>
+
+                <fieldset class="question-group question-group--yes-no" data-required-group>
+                  <legend class="field__label">Маркетинговая стратегия *</legend>
+                  <div class="inline-options">
+                    <label class="choice"><input type="radio" name="marketing_strategy" value="Да"><span>Да</span></label>
+                    <label class="choice"><input type="radio" name="marketing_strategy" value="Нет"><span>Нет</span></label>
+                    <label class="choice"><input type="radio" name="marketing_strategy" value="other" data-other-toggle="marketing_other"><span>Другое</span></label>
+                    <input class="text-input other-input other-input--inline" id="marketing_other" name="marketing_other" type="text" placeholder="Ваш ответ" hidden>
+                  </div>
+                  <span class="validation-message">Выберите один из вариантов</span>
+                </fieldset>
+
+                <fieldset class="question-group question-group--yes-no" data-required-group>
+                  <legend class="field__label">Гайдлайн / брендбук проекта *</legend>
+                  <div class="inline-options">
+                    <label class="choice"><input type="radio" name="brandbook" value="Да"><span>Да</span></label>
+                    <label class="choice"><input type="radio" name="brandbook" value="Нет"><span>Нет</span></label>
+                    <label class="choice"><input type="radio" name="brandbook" value="other" data-other-toggle="brandbook_other"><span>Другое</span></label>
+                    <input class="text-input other-input other-input--inline" id="brandbook_other" name="brandbook_other" type="text" placeholder="Ваш ответ" hidden>
+                  </div>
+                  <span class="validation-message">Выберите один из вариантов</span>
+                </fieldset>
+
+                <fieldset class="question-group question-group--yes-no" data-required-group>
+                  <legend class="field__label">Отчеты об используемых каналах продвижения * <span class="field__hint field__hint--inline">данные с рекламных кабинетов</span></legend>
+                  <div class="inline-options">
+                    <label class="choice"><input type="radio" name="promotion_reports" value="Да"><span>Да</span></label>
+                    <label class="choice"><input type="radio" name="promotion_reports" value="Нет"><span>Нет</span></label>
+                    <label class="choice"><input type="radio" name="promotion_reports" value="other" data-other-toggle="reports_other"><span>Другое</span></label>
+                    <input class="text-input other-input other-input--inline" id="reports_other" name="reports_other" type="text" placeholder="Ваш ответ" hidden>
+                  </div>
+                  <span class="validation-message">Выберите один из вариантов</span>
+                </fieldset>
+              </div>
+
+              <nav class="screen-nav" aria-label="Навигация по брифу">
+                <button class="nav-button nav-button--back" type="button" data-back>
+                  <img class="nav-button__arrow nav-button__arrow--back" src="assets/brief/vector-1304-3687-3438.svg" alt=""><span>Назад</span><img class="nav-button__dots" src="assets/brief/vector-3687-3440.svg" alt="">
+                </button>
+                <button class="nav-button nav-button--next" type="button" data-next>
+                  <img class="nav-button__dots" src="assets/brief/vector-3687-3442.svg" alt=""><span>Далее</span><img class="nav-button__arrow" src="assets/brief/vector-1304-3687-3444.svg" alt="">
+                </button>
+              </nav>
+            </div>
+          </section>
+
+          <section class="screen screen--services" data-screen="4" aria-labelledby="services-title" hidden>
+            <div class="screen__panel">
+              <h2 class="screen__title" id="services-title">УСЛУГИ EGGENCY</h2>
+              <p class="screen__subtitle screen__subtitle--narrow">На данном этапе понимания вашего запроса какие услуги Вам могут быть интересны из представленного перечня:</p>
+
+              <fieldset class="question-group question-group--services" data-required-group>
+                <legend class="field__label">Перечень основных услуг по стекам *</legend>
+                <p class="field__hint field__hint--block">Выберите необходимые вашему проекту</p>
+                <div class="options-grid options-grid--two options-grid--services">
+                  <label class="choice"><input type="checkbox" name="services" value="Бренд платформа"><span>Бренд платформа (подготовительный этап работы над проектом)</span></label>
+                  <label class="choice"><input type="checkbox" name="services" value="Фирменный стиль"><span>Фирменный стиль (базовая айдентика, гайдлайн, брендбук)</span></label>
+                  <label class="choice"><input type="checkbox" name="services" value="Продукт и его производство"><span>Продукт и его производство (консалтинг и участие в разработке продукта / услуги и его производстве)</span></label>
+                  <label class="choice"><input type="checkbox" name="services" value="Разработка web-сайта под ключ"><span>Разработка web-сайта под ключ</span></label>
+                  <label class="choice"><input type="checkbox" name="services" value="Контент"><span>Контент (полный спектр услуг по созданию контента, который соответствует вашим маркетинговым целям и специфике бизнеса)</span></label>
+                  <label class="choice"><input type="checkbox" name="services" value="Продвижение товаров и услуг"><span>Продвижение товаров и услуг (через различные каналы коммуникации с клиентом)</span></label>
+                  <label class="choice"><input type="checkbox" name="services" value="Инвестиционная упаковка проекта"><span>Инвестиционная упаковка проекта</span></label>
+                  <label class="choice"><input type="checkbox" name="services" value="Разработка программного обеспечения"><span>Разработка програмного обеспечения</span></label>
+                  <label class="choice"><input type="checkbox" name="services" value="Франчайзинг"><span>Франчайзинг (разработка франчайзингового пакета документов и упаковка проета)</span></label>
+                  <label class="choice"><input type="checkbox" name="services" value="other" data-other-toggle="services_other"><span>Другое</span></label>
+                </div>
+                <input class="text-input other-input" id="services_other" name="services_other" type="text" placeholder="Ваш ответ" hidden>
+                <span class="validation-message">Выберите минимум один вариант</span>
+              </fieldset>
+
+              <nav class="screen-nav" aria-label="Навигация по брифу">
+                <button class="nav-button nav-button--back" type="button" data-back>
+                  <img class="nav-button__arrow nav-button__arrow--back" src="assets/brief/vector-1304-3687-3438.svg" alt=""><span>Назад</span><img class="nav-button__dots" src="assets/brief/vector-3687-3440.svg" alt="">
+                </button>
+                <button class="nav-button nav-button--next" type="button" data-next>
+                  <img class="nav-button__dots" src="assets/brief/vector-3687-3442.svg" alt=""><span>Далее</span><img class="nav-button__arrow" src="assets/brief/vector-1304-3687-3444.svg" alt="">
+                </button>
+              </nav>
+            </div>
+          </section>
+
+          <section class="screen screen--consultation" data-screen="5" aria-labelledby="consultation-title" hidden>
+            <div class="screen__panel">
+              <h2 class="screen__title" id="consultation-title">КОНСУЛЬТАЦИЯ</h2>
+              <p class="screen__subtitle screen__subtitle--consultation">Если у вас возникают затруднения в понимании сути ранее обозначенных вопросов и сложности с определением того, что именно необходимо для вашего проекта, мы можем предложить вам воспользоваться следующими услугами:</p>
+
+              <fieldset class="consultation-grid">
+                <legend class="sr-only">Выберите вариант консультации</legend>
+                <label class="consultation-card">
+                  <input type="radio" name="consultation" value="Персональная консультация">
+                  <span class="consultation-card__selector"></span>
+                  <img class="consultation-card__icon" src="assets/brief/consultation-personal.svg" alt="">
+                  <span class="consultation-card__body">
+                    <strong>ПЕРСОНАЛЬНАЯ Консультация</strong>
+                    <span>Консультация по предпроектной деятельности (проведем консультацию по всем вопросам в составе руководителей направлений) + шаблон проектного плана</span>
+                  </span>
+                </label>
+
+                <label class="consultation-card">
+                  <input type="radio" name="consultation" value="Проектный план">
+                  <span class="consultation-card__selector"></span>
+                  <img class="consultation-card__icon" src="assets/brief/consultation-plan.svg" alt="">
+                  <span class="consultation-card__body">
+                    <strong>Проектный план</strong>
+                    <span>Проектный план (разработаем полноценный, пошаговый план действий и ориентровочную смету на базе ваших вводных)</span>
+                  </span>
+                </label>
+
+                <label class="consultation-card consultation-card--understand">
+                  <input type="radio" name="consultation" value="Мне все понятно">
+                  <span class="consultation-card__selector"></span>
+                  <span class="consultation-card__body">
+                    <strong>Мне все понятно</strong>
+                    <span>Платные услуги не требуются. Готов(а) перейти к обсуждению моего запроса</span>
+                  </span>
+                </label>
+              </fieldset>
+
+              <label class="consent">
+                <input type="checkbox" name="personal_data_consent" required>
+                <span class="consent__box"></span>
+                <span>Даю согласие на обработку моих персональных данных в соответствии с <a class="agency-consent-link" href="#agency-document-title" data-document="personal">Политикой обработки персональных данных</a></span>
+              </label>
+
+              <nav class="screen-nav screen-nav--final" aria-label="Навигация по брифу">
+                <button class="nav-button nav-button--back" type="button" data-start>
+                  <img class="nav-button__dots" src="assets/brief/vector-3687-3440.svg" alt=""><span>Вернуться в начало</span><img class="nav-button__dots" src="assets/brief/vector-3687-3440.svg" alt="">
+                </button>
+                <button class="nav-button nav-button--submit" type="submit">
+                  <img class="nav-button__dots" src="assets/brief/vector-3687-3793.svg" alt=""><span>ПОДГОТОВИТЬ</span><img class="nav-button__arrow" src="assets/brief/vector-3687-3795.svg" alt="">
+                </button>
+              </nav>
+            </div>
+
+            <footer class="site-footer">
+              <div class="footer-orb"><img src="assets/ui/footer-orb.gif" alt="EGGENCY"></div>
+              <nav class="footer-nav" aria-label="Навигация в подвале">
+                <a href="about.html">О НАС</a>
+                <a href="services.html">УСЛУГИ</a>
+                <a href="cases.html">КЕЙСЫ</a>
+                <a href="contacts.html">КОНТАКТЫ</a>
+                <a href="contacts.html#contact-actions">ЗАПРОС</a>
+                <a href="brief.html" class="active" aria-current="page">БРИФ</a>
+                <a href="consultation.html">КОНСУЛЬТАЦИЯ</a>
+              </nav>
+
+                <div class="footer-group footer-contacts">
+                  <h3>КОНТАКТЫ</h3>
+                  <a href="tel:+79999999999"><img src="assets/icons/whatsapp.svg" alt="">+7 999 999 99 99</a>
+                  <a href="https://t.me/eggency_manager" target="_blank" rel="noopener noreferrer"><img src="assets/icons/telegram.svg" alt="">@EGGENCY_MANAGER</a>
+                  <a href="mailto:INFO@EGGENCY.PRO"><img src="assets/icons/email.svg" alt="">INFO@EGGENCY.PRO</a>
+                </div>
+
+                <div class="footer-group footer-resources">
+                  <h3>WEB РЕСУРСЫ</h3>
+                  <a href="https://t.me/eggency" target="_blank" rel="noopener noreferrer"><img src="assets/icons/telegram-badge.svg" alt="">@EGGENCY</a>
+                  <a href="https://www.behance.net/eggencyprod" target="_blank" rel="noopener noreferrer"><img src="assets/icons/behance.svg" alt="">BEHANCE.NET/EGGENCYPROD</a>
+                  <a href="https://dprofile.ru/eggency" target="_blank" rel="noopener noreferrer"><img src="assets/icons/dprofile.svg" alt="">DPROFILE.RU/EGGENCY</a>
+                </div>
+
+              <div class="footer-legal">
+                <p>2025 EGGENCY © Все права защищены</p>
+                <div>
+                  <button type="button" data-document="personal">Обработка персональных данных</button>
+                  <button type="button" data-document="privacy">Политика конфиденциальности</button>
+                </div>
+              </div>
+            </footer>
+          </section>
+        </form>
+
+        <p class="status-message" id="statusMessage" role="status"></p>
+      </main>
+    </div>
+  </div>
+
+  <script src="brief.js?v=20261006"></script>
+<dialog class="agency-document-dialog" aria-labelledby="agency-document-title">
+<button class="agency-dialog-close" type="button" aria-label="Закрыть окно">×</button>
+<h2 id="agency-document-title"></h2><p>Файл пока не добавлен на сайт. Вы можете запросить его у команды EGGENCY по электронной почте.</p>
+<a id="agency-document-request" href="mailto:info@eggency.pro">Запросить по email</a></dialog>
+</body>
+</html>

@@ -1,0 +1,57 @@
+@import url("menu-icon.css");
+
+@font-face {
+  font-family: "Roboto Condensed";
+  src: url("assets/fonts/roboto-condensed-bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+:root { --page-pad: 30px; --menu-width: 282px; --orange: #ed860c; }
+* { box-sizing: border-box; }
+html { background: #000; color: #fff; }
+body { margin: 0; font-family: "Roboto Condensed", "Arial Narrow", Arial, sans-serif; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; cursor: pointer; }
+.home-hero { position: relative; height: 100vh; height: 100svh; overflow: hidden; background: #000; }
+.hero-poster, .hero-poster img, .hero-video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.hero-video { opacity: 0; transition: opacity .3s ease; }
+.hero-video.is-ready { opacity: 1; }
+/* The home header shares coordinates with inner pages, over the video. */
+body .site-header { background: transparent; justify-content: flex-end; }
+.site-header .menu-toggle { position: relative; border: 0; padding: 0; background: none; }
+.menu-toggle::after { content: ""; position: absolute; inset: -13px -8px; }
+.menu-toggle span { position: absolute; right: 0; top: 50%; width: 27px; height: 2px; background: #fff; transform-origin: center; transition: transform .2s ease, opacity .2s ease; }
+.menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: rotate(45deg); }
+.menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: rotate(-45deg); }
+.home-menu { position: fixed; z-index: 51; top: 67.5px; right: max(var(--page-pad), calc((100vw - 1920px) / 2 + var(--page-pad))); display: flex; flex-direction: column; gap: 6px; width: var(--menu-width); max-width: calc(100% - 40px); visibility: hidden; opacity: 0; transform: translateY(-8px); transition: opacity .22s ease, transform .22s ease, visibility .22s; }
+.home-menu.is-open { visibility: visible; opacity: 1; transform: none; }
+.home-menu a { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 16.5px; padding: 1px 4px 1px 8px; color: #000; background: #fff; font-size: 10.5px; font-weight: 700; line-height: 14.5px; text-transform: uppercase; transition: background .15s ease; }
+.home-menu a:hover, .home-menu a:focus-visible { background: var(--orange); }
+.menu-index { display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0; }
+.menu-index i { width: 15px; height: 9px; background: radial-gradient(circle at 3px 50%, #000 0 2.5px, transparent 2.8px), radial-gradient(circle at 11px 50%, #000 0 3.4px, transparent 3.7px); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--orange); outline-offset: 5px; }
+@media (min-width: 1600px) {
+  :root { --page-pad: 40px; --menu-width: 376px; }
+  .home-menu { top: 90px; gap: 8px; }
+  .home-menu a { min-height: 22px; padding: 1.33px 5.33px 1.33px 10.67px; font-size: 14px; line-height: 19.33px; }
+  .menu-index { gap: 5.33px; }
+  .menu-index i { width: 20px; height: 12px; background: radial-gradient(circle at 4px 50%, #000 0 3.33px, transparent 3.73px), radial-gradient(circle at 14.67px 50%, #000 0 4.53px, transparent 4.93px); }
+  .menu-toggle span { width: 36px; }
+}
+@media (max-width: 700px) {
+  :root { --page-pad: 20px; --menu-width: 320px; }
+  .home-menu { top: 64px; gap: 10px; }
+  .home-menu a { min-height: 32px; padding: 4px 8px; font-size: 14px; line-height: 24px; }
+  .home-menu a::before { content: ""; position: absolute; left: 0; right: 0; height: 42px; }
+  .menu-index { gap: 6px; }
+  .menu-index i { width: 20px; height: 12px; background: radial-gradient(circle at 4px 50%, #000 0 3.33px, transparent 3.73px), radial-gradient(circle at 14.67px 50%, #000 0 4.53px, transparent 4.93px); }
+}
+/* Keep the caption inside unusually tall phone viewports. */
+@media (max-width: 700px) and (max-aspect-ratio: 48/100) {
+  .hero-video, .hero-poster img { object-fit: contain; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}
