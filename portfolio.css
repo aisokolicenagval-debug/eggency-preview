@@ -71,23 +71,23 @@
  .portfolio[data-page="case-champion.html"] .magusm-logo{display:block;width:195px;max-width:72%}
  .portfolio[data-page="case-champion.html"] .mobile-title{display:none}
 }
-/* Centre the controls on the image, leaving most of each button in the gutter. */
+/* Anchor arrows to the picture itself, independently of the dot rail. */
 .portfolio .gallery{
- --rail:46px;--control:clamp(48px,3.8vw,60px);--edge:clamp(16px,1.4vw,25px);
+ --rail:46px;--control:clamp(48px,3.8vw,60px);--edge:clamp(12px,4%,32px);
 }
-.portfolio .gallery-viewport{position:static}
+.portfolio .gallery-viewport{position:relative}
 .portfolio .gallery-track{transition:none;touch-action:pan-y pinch-zoom;user-select:none;cursor:grab}
 .portfolio .gallery-track.is-dragging,.portfolio .gallery-track.is-dragging *{cursor:grabbing}
 .portfolio .gallery .gallery-arrow{
- top:calc((100% - var(--rail)) / 2);transform:translateY(-50%);
+ top:50%;transform:translateY(-50%);
  display:grid;place-items:center;width:var(--control);height:var(--control);font-size:0;
  padding:0;border-radius:0;border:1px solid #ffffff45;background:rgba(38,38,38,.51);
  backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);
  transition:background-color .16s,border-color .16s;
  touch-action:manipulation;-webkit-tap-highlight-color:transparent;
 }
-.portfolio .gallery-arrow--prev{left:calc(-1 * var(--edge))}
-.portfolio .gallery-arrow--next{right:calc(-1 * var(--edge))}
+.portfolio .gallery-arrow--prev{left:var(--edge)}
+.portfolio .gallery-arrow--next{right:var(--edge)}
 .portfolio .gallery .gallery-arrow::before{
  content:"";width:34px;height:34px;
  background:url("assets/case-magusm/slider-chevron-desktop.svg") center/contain no-repeat;
@@ -110,11 +110,11 @@
 @media(hover:hover){.portfolio .gallery-dots button:not(.active):hover::before{background:white}}
 .portfolio .gallery :is(.gallery-corner--bl,.gallery-corner--br){bottom:calc(var(--rail) - 8px)}
 @media(max-width:1000px){
- .portfolio .gallery{--control:44px;--edge:16px}
+ .portfolio .gallery{--control:44px}
  .portfolio .gallery .gallery-arrow::before{width:29px;height:29px}
 }
 @media(max-width:700px){
- .portfolio .gallery{--edge:20px;--rail:40px}
+ .portfolio .gallery{--rail:40px}
  .portfolio .gallery :is(.gallery-corner--bl,.gallery-corner--br){bottom:calc(var(--rail) - 10px)}
 }
 @media(prefers-reduced-motion:reduce){
@@ -138,15 +138,16 @@
 .portfolio .playing .clip-toggle:focus-visible::after{opacity:1}
 @media(hover:hover){.portfolio .playing .clip-toggle:hover::after{opacity:1}}
 
-/* The catalog artwork has text at both edges. Keep its controls on the dot rail. */
+/* Keep both sides of the catalog legible. Centre the arrows around its six dots. */
 .portfolio[data-page="case-ladoga-wine.html"] .gallery {
   --rail:72px;
   --control:44px;
-  --edge:0px;
+  --edge:max(12px,calc(50% - 132px));
 }
+.portfolio[data-page="case-ladoga-wine.html"] .gallery-viewport{position:static}
 .portfolio[data-page="case-ladoga-wine.html"] .gallery .gallery-arrow {
   top:calc(100% - var(--rail) / 2);
 }
 .portfolio[data-page="case-ladoga-wine.html"] .gallery .gallery-dots {
-  padding-inline:var(--control);
+  padding-inline:calc(var(--edge) + var(--control) + 10px);
 }
