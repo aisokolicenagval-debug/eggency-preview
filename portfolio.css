@@ -80,7 +80,7 @@
 .portfolio .gallery-track.is-dragging,.portfolio .gallery-track.is-dragging *{cursor:grabbing}
 .portfolio .gallery .gallery-arrow{
  top:50%;transform:translateY(-50%);
- display:grid;place-items:center;width:var(--control);height:var(--control);font-size:0;
+ display:block;width:var(--control);height:var(--control);font-size:0;line-height:0;
  padding:0;border-radius:0;border:1px solid #ffffff45;background:rgba(38,38,38,.51);
  backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);
  transition:background-color .16s,border-color .16s;
@@ -89,8 +89,8 @@
 .portfolio .gallery-arrow--prev{left:var(--edge)}
 .portfolio .gallery-arrow--next{right:var(--edge)}
 .portfolio .gallery .gallery-arrow::before{
- content:"";width:34px;height:34px;
- background:url("assets/case-magusm/slider-chevron-desktop.svg") center/contain no-repeat;
+ content:"";position:absolute;inset:0;width:auto;height:auto;pointer-events:none;
+ background:url("assets/case-magusm/slider-chevron-desktop.svg") center/34px 34px no-repeat;
 }
 .portfolio .gallery-arrow--prev::before{transform:rotate(180deg)}
 @media(hover:hover){
@@ -111,7 +111,7 @@
 .portfolio .gallery :is(.gallery-corner--bl,.gallery-corner--br){bottom:calc(var(--rail) - 8px)}
 @media(max-width:1000px){
  .portfolio .gallery{--control:44px}
- .portfolio .gallery .gallery-arrow::before{width:29px;height:29px}
+ .portfolio .gallery .gallery-arrow::before{background-size:30px 30px}
 }
 @media(max-width:700px){
  .portfolio .gallery{--rail:40px}
@@ -137,17 +137,3 @@
 .portfolio .clip-toggle:focus-visible{outline:2px solid var(--orange);outline-offset:-3px}
 .portfolio .playing .clip-toggle:focus-visible::after{opacity:1}
 @media(hover:hover){.portfolio .playing .clip-toggle:hover::after{opacity:1}}
-
-/* Keep both sides of the catalog legible. Centre the arrows around its six dots. */
-.portfolio[data-page="case-ladoga-wine.html"] .gallery {
-  --rail:72px;
-  --control:44px;
-  --edge:max(12px,calc(50% - 132px));
-}
-.portfolio[data-page="case-ladoga-wine.html"] .gallery-viewport{position:static}
-.portfolio[data-page="case-ladoga-wine.html"] .gallery .gallery-arrow {
-  top:calc(100% - var(--rail) / 2);
-}
-.portfolio[data-page="case-ladoga-wine.html"] .gallery .gallery-dots {
-  padding-inline:calc(var(--edge) + var(--control) + 10px);
-}
