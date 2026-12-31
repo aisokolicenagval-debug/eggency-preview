@@ -71,23 +71,22 @@
  .portfolio[data-page="case-champion.html"] .magusm-logo{display:block;width:195px;max-width:72%}
  .portfolio[data-page="case-champion.html"] .mobile-title{display:none}
 }
-/* Anchor arrows to the picture itself, independently of the dot rail. */
-.portfolio .gallery{
- --rail:46px;--control:clamp(48px,3.8vw,60px);--edge:clamp(12px,4%,32px);
+/* Keep the controls together below the artwork, even when the slide count changes. */
+.portfolio .gallery{--rail:72px;--control:44px}
+.portfolio .gallery-controls{
+ display:flex;align-items:center;justify-content:center;gap:clamp(10px,4%,16px);
+ height:var(--rail);padding-inline:12px;
 }
-.portfolio .gallery-viewport{position:relative}
 .portfolio .gallery-track{transition:none;touch-action:pan-y pinch-zoom;user-select:none;cursor:grab}
 .portfolio .gallery-track.is-dragging,.portfolio .gallery-track.is-dragging *{cursor:grabbing}
 .portfolio .gallery .gallery-arrow{
- top:50%;transform:translateY(-50%);
+ position:relative;inset:auto;transform:none;flex:none;
  display:block;width:var(--control);height:var(--control);font-size:0;line-height:0;
  padding:0;border-radius:0;border:1px solid #ffffff45;background:rgba(38,38,38,.51);
  backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);
  transition:background-color .16s,border-color .16s;
  touch-action:manipulation;-webkit-tap-highlight-color:transparent;
 }
-.portfolio .gallery-arrow--prev{left:var(--edge)}
-.portfolio .gallery-arrow--next{right:var(--edge)}
 .portfolio .gallery .gallery-arrow::before{
  content:"";position:absolute;inset:0;width:auto;height:auto;pointer-events:none;
  background:url("assets/case-magusm/slider-chevron-desktop.svg") center/34px 34px no-repeat;
@@ -98,9 +97,9 @@
 }
 .portfolio .gallery .gallery-arrow:is(:active,:focus-visible){background-color:var(--orange);border-color:var(--orange)}
 .portfolio .gallery button:focus-visible{outline:2px solid white;outline-offset:2px}
-.portfolio .gallery .gallery-dots{gap:0;height:var(--rail)}
+.portfolio .gallery .gallery-dots{gap:0;min-width:0;height:var(--control)}
 .portfolio .gallery .gallery-dots button{
- display:grid;place-items:center;flex:0 1 24px;height:36px;width:24px;
+ display:grid;place-items:center;flex:0 1 24px;min-width:0;height:var(--control);width:24px;
  border-radius:0;background:transparent;touch-action:manipulation;
 }
 .portfolio .gallery .gallery-dots button::before{
@@ -110,11 +109,9 @@
 @media(hover:hover){.portfolio .gallery-dots button:not(.active):hover::before{background:white}}
 .portfolio .gallery :is(.gallery-corner--bl,.gallery-corner--br){bottom:calc(var(--rail) - 8px)}
 @media(max-width:1000px){
- .portfolio .gallery{--control:44px}
  .portfolio .gallery .gallery-arrow::before{background-size:30px 30px}
 }
 @media(max-width:700px){
- .portfolio .gallery{--rail:40px}
  .portfolio .gallery :is(.gallery-corner--bl,.gallery-corner--br){bottom:calc(var(--rail) - 10px)}
 }
 @media(prefers-reduced-motion:reduce){
