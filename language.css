@@ -92,6 +92,6 @@ html[lang=en] .error-copy a {white-space:nowrap}
   .services-page .service-slide__media {height:100%}
 }
 @media(prefers-reduced-motion:reduce){
-  .consult .consult-orb,.services-hero .services-hero__orb {display:block;content:url("assets/404/orb-desktop.png")}
+  .consult .consult-orb,.services-hero .services-hero__orb {display:block}
   .consult-actions :is(a,button){transition:none}
 }

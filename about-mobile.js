@@ -1,7 +1,7 @@
 // Mobile controls enhance the existing content rather than maintaining a second page.
 (() => {
   const mobile = matchMedia('(max-width:1100px)');
-  const reduced = matchMedia('(prefers-reduced-motion:reduce)');
+  const reduced = window.eggencyMotion || matchMedia('(prefers-reduced-motion:reduce)');
   const behavior = () => reduced.matches ? 'instant' : 'smooth';
 
   function pagination(container, count, label, select) {

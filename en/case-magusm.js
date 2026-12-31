@@ -7,14 +7,15 @@ document.querySelectorAll('[data-gallery]').forEach(gallery => {
   let current = 0;
   let pointerStart = null;
   const clips = [...track.querySelectorAll('video')];
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const reduced = window.eggencyMotion || matchMedia('(prefers-reduced-motion: reduce)');
   let visible = false;
   let swiped = false;
 
   function play(clip) {
     if (!clip.hasAttribute('src')) clip.src = clip.dataset.src;
     clip.muted = true;
-    clip.play().catch(() => {
+    clip.play().catch(error => {
+      if (clip.dataset.intent !== 'play') window.eggencyMotion?.rejected(error);
       if (clip.paused) clip.parentElement.classList.remove('playing');
     });
   }
@@ -54,7 +55,12 @@ document.querySelectorAll('[data-gallery]').forEach(gallery => {
       syncPlayback();
     }, {threshold:[0,.18]}).observe(gallery.querySelector('.gallery-viewport'));
     document.addEventListener('visibilitychange', syncPlayback);
-    reduced.addEventListener('change', syncPlayback);
+    reduced.addEventListener('change', () => {
+      if (reduced.matches) {
+        for (const clip of clips) if (clip.dataset.intent === 'play') delete clip.dataset.intent;
+      }
+      syncPlayback();
+    });
   }
 
   slides.forEach((_, index) => {
@@ -70,6 +76,7 @@ document.querySelectorAll('[data-gallery]').forEach(gallery => {
   const viewport = gallery.querySelector('.gallery-viewport');
   const wrap = index => (index + slides.length) % slides.length;
   let animation;
+  reduced.addEventListener('change', () => { if (reduced.matches) animation?.cancel(); });
 
   // Keep the neighbours on either side at the loop boundary, without cloning videos.
   function show(index, offset = 0) {

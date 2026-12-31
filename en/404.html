@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head><meta name="robots" content="noindex,nofollow,noarchive">
+<head><meta name="robots" content="noindex,nofollow,noarchive"><script src="../motion.js"></script>
 <link rel="stylesheet" href="../menu-icon.css">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,7 +13,7 @@
 <link rel="icon" type="image/svg+xml" href="../assets/icons/logo.svg">
 <link rel="stylesheet" href="../agency.css?v=20261024">
 <script src="agency.js?v=20261024" defer></script>
-<link rel="stylesheet" href="../language.css"><link rel="stylesheet" href="../responsive.css"><script defer src="../language.js"></script><link rel="alternate" hreflang="ru" href="../404.html"><link rel="alternate" hreflang="en" href="404.html"></head>
+<link rel="stylesheet" href="../language.css"><link rel="stylesheet" href="../responsive.css"><script defer src="../language.js"></script><link rel="alternate" hreflang="ru" href="../404.html"><link rel="alternate" hreflang="en" href="404.html"><link rel="stylesheet" href="../motion.css"></head>
 <body data-page="404.html">
 <header class="site-header">
     <a class="logo" href="index.html" aria-label="EGGENCY home"><img src="../assets/icons/logo.svg" alt="EGGENCY"></a>
@@ -30,10 +30,7 @@
   
   <main>
     <section class="error-hero" aria-labelledby="error-title">
-      <picture class="error-orb" aria-hidden="true">
-        <source media="(prefers-reduced-motion: reduce)" srcset="../assets/404/orb-desktop.png">
-        <img src="../assets/contacts/orb.gif" alt="" fetchpriority="high">
-      </picture>
+      <span class="error-orb" data-ambient="../assets/motion/hero.mp4" aria-hidden="true"><img src="../assets/404/orb-desktop.png" alt=""></span>
       <div class="error-intro">
         <h1 id="error-title">[ 404 ]</h1>
         <p class="error-eyebrow">Page not found</p>
@@ -46,7 +43,7 @@
       </div>
     </section>
     <footer class="contacts-footer" aria-label="Agency contacts">
-      <div class="footer-animation"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../assets/404/footer-orb-still.png"><img src="../assets/404/footer-orb.gif" alt="" loading="lazy"></picture></div>
+      <div class="footer-animation"><span data-ambient="../assets/motion/footer.mp4" aria-hidden="true"><img src="../assets/404/footer-orb-still.png" alt=""></span></div>
       <div class="footer-group">
         <h2>Contact</h2>
         <a href="tel:+79999999999"><img src="../assets/icons/whatsapp.svg" alt="">+7 999 999 99 99</a>

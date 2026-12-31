@@ -29,7 +29,7 @@
 
   const startBrief = () => {
     if (landingMode) {
-      screens[0].scrollIntoView({ behavior: "smooth", block: "start" });
+      screens[0].scrollIntoView({ behavior: window.eggencyMotion?.matches ? 'instant' : 'smooth', block: "start" });
       return;
     }
 
@@ -122,7 +122,7 @@
   form.addEventListener("click", (event) => {
     const startButton = event.target.closest("[data-start]");
     if (startButton) {
-      window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
+      window.scrollTo({ top: 0, left: 0, behavior: window.eggencyMotion?.matches ? 'instant' : 'smooth' });
       return;
     }
 

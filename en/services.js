@@ -35,15 +35,6 @@ document.querySelector('#services-list').innerHTML = services.map((service, inde
   </section>
 `).join('');
 
-const heroVideo = document.querySelector('.services-hero__orb');
-const hero = document.querySelector('.services-hero');
-const heroObserver = new IntersectionObserver(([entry]) => {
-  if (entry.isIntersecting) heroVideo.play().catch(() => {});
-  else heroVideo.pause();
-  hero.classList.toggle('is-leaving', !entry.isIntersecting);
-}, { threshold: .2 });
-heroObserver.observe(hero);
-
 const servicesDeck = document.querySelector('#services-list');
 const serviceSlides = [...document.querySelectorAll('.service-slide')];
 const selectionNavs = [document.querySelector('.services-hero__index'), ...document.querySelectorAll('.service-slide__nav')];
@@ -142,7 +133,7 @@ document.addEventListener('click', event => {
   if (index < 0) return;
   event.preventDefault();
   activateService(index);
-  servicesDeck.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  servicesDeck.scrollIntoView({ behavior: window.eggencyMotion?.matches ? 'instant' : 'smooth', block: 'start' });
 });
 
 window.addEventListener('wheel', event => {

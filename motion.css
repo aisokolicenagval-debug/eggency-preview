@@ -1,0 +1,22 @@
+/* Each decorative layer has a still image even without scripting or playback. */
+[data-ambient] {display:block;pointer-events:none;overflow:hidden}
+[data-ambient] > :is(img,video) {display:block;width:100%;height:100%;object-fit:cover}
+[data-ambient] > video {position:absolute;inset:0;opacity:0}
+[data-ambient] > video.is-ready {opacity:1}
+.footer-orb > [data-ambient],.footer-animation > [data-ambient] {position:relative;width:100%;height:100%}
+.footer-animation > [data-ambient] {width:224px;height:224px}
+.error-orb > video {border-radius:50%;filter:grayscale(1) contrast(1.04) brightness(.58)}
+.error-orb > video.is-ready {opacity:.72}
+.error-orb:has(video.is-ready) > img {visibility:hidden}
+.hero-video {pointer-events:none}
+html[data-still],html[data-still] *,html[data-still] ::before,html[data-still] ::after {
+  animation:none!important;
+  transition:none!important;
+  scroll-behavior:auto!important;
+}
+html[data-still] :is(.hero-video,[data-ambient] > video) {display:none!important}
+html[data-still] .gallery-track.is-dragging {cursor:grab}
+/* The still has a narrower caption than the movie, so it can fill tall screens. */
+@media (min-aspect-ratio: 45/100) {
+  html[data-still] .hero-poster img {object-fit:cover}
+}

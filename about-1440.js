@@ -94,7 +94,7 @@
 // Without JavaScript or with reduced motion, the original composition stays visible.
 (async () => {
   if (!('IntersectionObserver' in window) || !Element.prototype.animate) return;
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const reducedMotion = window.eggencyMotion || matchMedia('(prefers-reduced-motion: reduce)');
   if (reducedMotion.matches) return;
   await document.fonts.ready;
   if (reducedMotion.matches) return;
@@ -115,7 +115,7 @@
     // Commit the final frame before releasing the animation effect.
     // This also avoids a compositing flash when clip masks are removed.
     animation.finish();
-    if (element.getClientRects().length) animation.commitStyles();
+    if (element.getClientRects().length && animation.commitStyles) animation.commitStyles();
     else {
       const final = animation.effect.getKeyframes().at(-1);
       for (const key of ['opacity','transform','clipPath']) if (key in final) element.style[key] = final[key];
@@ -203,7 +203,7 @@
     });
   }));
   function finishAll() { observer.disconnect(); [...animations.keys()].forEach(finish); }
-  reducedMotion.addEventListener('change', event => { if (event.matches) finishAll(); });
+  reducedMotion.addEventListener('change', () => { if (reducedMotion.matches) finishAll(); });
   window.addEventListener('beforeprint', finishAll);
   window.addEventListener('pageshow', event => { if (event.persisted) finishAll(); });
 })().catch(() => {
@@ -284,7 +284,7 @@
   const positions = new Map(controls.map(tile => [tile, { col: Number(tile.dataset.col), row: Number(tile.dataset.row), moves: 0 }]));
   const reserved = new Set(['3:2', '4:2']);
   const directions = [[1,0], [0,1], [-1,0], [0,-1]];
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const reduced = window.eggencyMotion || matchMedia('(prefers-reduced-motion: reduce)');
   const canHover = matchMedia('(hover: hover)');
   let busy = false;
   let lastPointer = null;
@@ -331,7 +331,7 @@
   if (!section) return;
   const targets = [...section.querySelectorAll('[data-map-country]')];
   const countries = [...section.querySelectorAll('.geography-map-country')].map(country => country.dataset.mapCountry);
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const reducedMotion = window.eggencyMotion || matchMedia('(prefers-reduced-motion: reduce)');
   let hovered = null;
   let focused = null;
   let automaticCountry = null;
@@ -413,7 +413,7 @@
 (() => {
   const section = document.querySelector('#clients');
   if (!section || !Element.prototype.animate || !('IntersectionObserver' in window)) return;
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const reduced = window.eggencyMotion || matchMedia('(prefers-reduced-motion: reduce)');
   const groups = [
     [['april',1,0], ['bybit',-1,0], ['goodwife',1,0], ['johnnie',0,1], ['kogan',1,0], ['rudn',0,1]],
     [['questroom',0,-1], ['nurburgring',-1,0], ['neurogaming',1,0], ['bosch',0,1], ['thermo',-1,0], ['magsm',1,0], ['pray',1,0]]
@@ -498,7 +498,7 @@
   const controls = section.querySelector('.cases-controls');
   const status = section.querySelector('.cases-status');
   if (slides.length < 2 || slides.length !== templates.length || !track || !controls) return;
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const reduced = window.eggencyMotion || matchMedia('(prefers-reduced-motion: reduce)');
   const count = slides.length;
   const step = 298.5 + 16.166;
   let active = 0;
@@ -524,7 +524,7 @@
   }
   function schedule() {
     clearTimeout(timer);
-    const available = ready && visible && !document.hidden && !printing;
+    const available = ready && visible && !document.hidden && !printing && !reduced.matches;
     if (!available) nextChangeAt = null;
     section.dataset.casesAutoplay = available ? 'running' : 'paused';
     if (available && !busy && !pending) {

@@ -1,33 +1,56 @@
-const video = document.querySelector('.hero-video');
-const mobile = matchMedia('(max-aspect-ratio: 1/1)');
-const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-function updateVideo() {
-  const format = mobile.matches ? 'mobile' : 'desktop';
-  video.poster = `../assets/home/poster-${format}.jpg`;
-  if (video.dataset.format !== format) {
-    video.pause();
+(() => {
+  const video = document.querySelector('.hero-video');
+  const portrait = matchMedia('(max-aspect-ratio: 1/1)');
+  const motion = window.eggencyMotion;
+  if (!motion) return;
+  let generation = 0;
+  let watchdog;
+  function showStill() {
     video.classList.remove('is-ready');
-    video.removeAttribute('src');
-    video.dataset.format = format;
-    if (!reducedMotion.matches) {
-      video.src = `../assets/home/hero-${format}.mp4`;
+  }
+  function release() {
+    generation++;
+    clearTimeout(watchdog);
+    showStill();
+    video.pause();
+    if (video.hasAttribute('src')) {
+      video.removeAttribute('src');
       video.load();
     }
   }
-  if (reducedMotion.matches) {
-    video.pause();
-    video.removeAttribute('src');
-    video.load();
-    video.classList.remove('is-ready');
-  } else {
-    if (!video.getAttribute('src')) { video.src = `../assets/home/hero-${format}.mp4`; video.load(); }
+  function update() {
+    if (motion.matches) return release();
+    if (document.hidden) {
+      video.pause();
+      return;
+    }
+    const format = portrait.matches ? 'mobile' : 'desktop';
+    if (video.dataset.format !== format) release();
+    if (!video.hasAttribute('src')) {
+      video.dataset.format = format;
+      video.src = `../assets/home/hero-${format}.mp4`;
+    }
+    const attempt = ++generation;
     video.muted = true;
-    if (!document.hidden) video.play().catch(() => {});
+    clearTimeout(watchdog);
+    watchdog = setTimeout(() => {
+      if (generation === attempt && !video.classList.contains('is-ready')) release();
+    }, 8000);
+    video.play().catch(error => {
+      if (attempt !== generation || document.hidden) return;
+      motion.rejected(error);
+      if (!motion.matches) release();
+    });
   }
-}
-video.addEventListener('playing', () => video.classList.add('is-ready'));
-video.addEventListener('error', () => video.classList.remove('is-ready'));
-mobile.addEventListener('change', updateVideo);
-reducedMotion.addEventListener('change', updateVideo);
-document.addEventListener('visibilitychange', () => { if (document.hidden) video.pause(); else updateVideo(); });
-updateVideo();
+  video.addEventListener('playing', () => {
+    if (motion.matches || video.paused) return;
+    clearTimeout(watchdog);
+    video.classList.add('is-ready');
+  });
+  for (const event of ['pause', 'waiting', 'error', 'emptied']) video.addEventListener(event, showStill);
+  portrait.addEventListener('change', update);
+  motion.addEventListener('change', update);
+  document.addEventListener('visibilitychange', update);
+  window.addEventListener('pageshow', event => { if (event.persisted) update(); });
+  update();
+})();
